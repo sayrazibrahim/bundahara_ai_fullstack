@@ -1,14 +1,27 @@
 flowchart TD
-  Start[Landing Page]
-  SignUpPage[Sign Up Page]
-  SignInPage[Sign In Page]
-  AuthAPI[Authentication API Endpoint]
-  DashboardPage[Dashboard Page]
-  Start -->|Select Sign Up| SignUpPage
-  Start -->|Select Sign In| SignInPage
-  SignUpPage -->|Submit Credentials| AuthAPI
-  SignInPage -->|Submit Credentials| AuthAPI
-  AuthAPI -->|Success| DashboardPage
-  AuthAPI -->|Error| SignUpPage
-  AuthAPI -->|Error| SignInPage
-  DashboardPage -->|Click Logout| Start
+    A[Landing Page]
+    B[Sign In Page]
+    C[Sign Up Page]
+    D[Authentication API]
+    E{Authentication Successful}
+    F[Dashboard]
+    G[Authentication Failed Message]
+    H[Sign Out]
+    I[Site Header]
+    J[App Sidebar]
+    K[Theme Toggle]
+
+    A --> B
+    A --> C
+    B --> D
+    C --> D
+    D --> E
+    E --> F
+    E --> G
+    F --> I
+    F --> J
+    F --> K
+    F --> H
+    H --> D
+    D --> A
+    G --> B
