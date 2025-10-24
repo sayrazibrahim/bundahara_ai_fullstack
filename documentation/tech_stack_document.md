@@ -1,90 +1,113 @@
-# Tech Stack Document
+# Tech Stack Document for bundahara_ai_fullstack
 
-This document explains the key technologies chosen for the **codeguide-starter** project. It’s written in everyday language so anyone—technical or not—can understand why each tool was picked and how it supports the application.
+This document explains, in everyday language, the technology choices behind the `bundahara_ai_fullstack` starter template. It shows how each piece fits together to deliver a modern, secure, and scalable full-stack web application.
 
 ## 1. Frontend Technologies
-The frontend is everything the user sees and interacts with. For this project, we’ve used:
 
-- **Next.js (App Router)**
-  - A React framework that makes page routing, server-side rendering, and API routes very simple.
-  - Enhances user experience by pre-rendering pages on the server or at build time, leading to faster initial load.
+Our frontend is all about speed, consistency, and developer happiness. Here’s what we use and why:
+
+- **Next.js 15 (App Router)**
+  - Provides file-based routing so pages map directly to files.
+  - Supports server-side rendering (SSR), static site generation (SSG), and incremental static regeneration (ISR) for best performance and SEO.
 - **React 18**
-  - The underlying library for building user interfaces with reusable components.
-  - Provides a smooth, interactive experience thanks to its virtual DOM and modern hooks.
+  - The foundation for building interactive UIs with components and hooks.
 - **TypeScript**
-  - A superset of JavaScript that adds types (labels for data).
-  - Helps catch errors early during development and makes the code easier to maintain.
-- **CSS (globals.css & theme.css)**
-  - **globals.css** applies base styles (fonts, colors, resets) across the entire app.
-  - **dashboard/theme.css** defines the look and feel specific to the dashboard area.
-  - This separation keeps styles organized and avoids accidental style conflicts.
+  - Adds type safety across our JavaScript code, catching errors early and improving editor support.
+- **Tailwind CSS v4**
+  - A utility-first styling framework that speeds up design by using small, reusable CSS classes.
+  - Ensures a consistent look without writing custom CSS each time.
+- **shadcn/ui (built on Radix UI)**
+  - A library of pre-configured, accessible UI components (buttons, inputs, forms, etc.).
+  - Customizable out of the box to match your brand and theme.
+- **Global CSS & Utility Functions**
+  - A single `globals.css` file for base styles.
+  - A small `cn` utility to merge Tailwind class names cleanly.
+- **Theming with next-themes**
+  - Easy dark/light mode toggling.
+  - Persists user preferences across sessions.
+- **Custom Hooks**
+  - For common tasks like detecting mobile screens (`use-mobile.ts`).
 
-By combining these tools, we have a clear structure (Next.js folders for pages and layouts), safer code (TypeScript), and flexible styling with vanilla CSS.
+These tools combine to give developers type safety, quick styling, consistent UI components, and a smooth theming experience for end users.
 
 ## 2. Backend Technologies
-The backend handles data, user accounts, and the logic behind the scenes. Our choices here are:
+
+On the server side, we focus on simplicity, type safety, and secure data handling:
 
 - **Next.js API Routes**
-  - Allows us to write server-side code (`route.ts` files) alongside our frontend in the same project.
-  - Runs on Node.js, so we can handle requests like sign-up, sign-in, and data fetching in one place.
-- **Node.js Runtime**
-  - The JavaScript environment on the server that executes our API routes.
-- **bcrypt** (npm package)
-  - A library for hashing passwords securely before storing them.
-  - Ensures that even if someone got access to our data, raw passwords aren’t visible.
-- **(Optional) NextAuth.js or JWT**
-  - While this starter kit shows a custom authentication flow, it can easily integrate services like NextAuth.js for email-based login or JWT (JSON Web Tokens) for stateless sessions.
+  - Let us write server-side logic (authentication, data fetching) alongside our pages.
+  - No separate server needed—everything lives in the same codebase.
+- **Better Auth**
+  - A plug-and-play authentication library handling sign-up, sign-in, and session management.
+  - Works seamlessly with our database setup via Drizzle.
+- **Drizzle ORM**
+  - A lightweight, TypeScript-friendly ORM for PostgreSQL.
+  - Infers types from your database schema, reducing runtime errors.
+- **PostgreSQL**
+  - A reliable, open-source relational database for storing user accounts, sessions, and application data.
+- **Environment Variables**
+  - All sensitive values (database URLs, API secrets) live in `.env` files, keeping them out of source control.
 
-These components work together to receive user credentials, verify or store them securely, manage sessions or tokens, and deliver protected data back to the frontend.
+Together, these components let us securely manage data and user sessions without juggling multiple repositories or languages.
 
 ## 3. Infrastructure and Deployment
-Infrastructure covers where and how we host the app, as well as how changes get delivered:
 
+We’ve chosen tools that make development consistent across machines and deployment a breeze:
+
+- **Docker & Docker Compose**
+  - Provide isolated containers for the application and PostgreSQL database.
+  - Guarantee the same environment on every developer’s machine.
+- **Vercel**
+  - Optimized hosting for Next.js applications.
+  - Supports serverless functions (our API routes) and instant global CDN deployment.
 - **Git & GitHub**
-  - Version control system (Git) and remote hosting (GitHub) keep track of all code changes and allow team collaboration.
-- **Vercel (or Netlify)**
-  - A popular hosting service optimized for Next.js, with one-click deployments and global content delivery.
-  - Automatically rebuilds and deploys the site whenever code is pushed to the main branch.
-- **GitHub Actions (CI/CD)**
-  - Automates tasks like linting (ESLint), formatting (Prettier), and running any tests you add.
-  - Ensures that only clean, tested code goes live.
+  - Version control and collaboration platform.
+  - Branch-based workflows for feature development and code reviews.
+- **Prettier & ESLint**
+  - Automated code formatting and linting ensure consistency and catch common mistakes before they reach production.
 
-Together, these tools provide a reliable, scalable setup where every code change is tested and deployed quickly, with minimal manual work.
+This setup ensures reliable builds, easy rollbacks, and fast deployments with minimal configuration.
 
 ## 4. Third-Party Integrations
-While this starter kit is minimal by design, it already includes or can easily add:
 
-- **bcrypt**
-  - For secure password hashing (included as an npm dependency).
-- **NextAuth.js** (optional)
-  - A full-featured authentication library supporting email/password, OAuth, and more.
-- **Sentry or LogRocket** (optional)
-  - For real-time error tracking and performance monitoring in production.
+Our template leverages a few carefully chosen services to speed up development:
 
-These integrations help extend the app’s capabilities without building every feature from scratch.
+- **Better Auth** (Authentication)
+  - Simplifies user management with battle-tested sign-up, sign-in, and session handling.
+- **shadcn/ui & Radix UI** (Components)
+  - Provides accessible, themeable UI building blocks so you don’t start from scratch.
+- **next-themes** (Theming)
+  - Manages theme state (light/dark) and persists user preferences.
+
+These integrations save weeks of development time, letting you focus on your unique features instead of reinventing the wheel.
 
 ## 5. Security and Performance Considerations
-We’ve baked in several measures to keep users safe and the app running smoothly:
 
-Security:
-- Passwords are never stored in plain text—bcrypt hashes them with a random salt.
-- API routes can implement CSRF protection and input validation to block malicious requests.
-- Session tokens or cookies are marked secure and HttpOnly to prevent theft via JavaScript.
+We’ve baked in best practices to keep your app safe and fast:
 
-Performance:
-- Server-side rendering (SSR) and static site generation (SSG) in Next.js deliver pages faster.
-- Code splitting and lazy-loaded components ensure users only download what they need.
-- Global CSS and theme files are small and cached by the browser for quick repeat visits.
+- **Authentication & Session Security**
+  - Sessions are stored securely in PostgreSQL via Better Auth.
+  - API routes enforce protected access for sensitive pages (like the dashboard).
+- **Environment Isolation**
+  - Docker containers limit the blast radius of any local issues.
+  - Secrets are never hard-coded.
+- **Type Safety**
+  - TypeScript and Drizzle ORM work together to catch type mismatches between your code and database.
+- **Optimized Rendering**
+  - SSR and SSG ensure users get fast initial loads and up-to-date content.
+- **Utility-First CSS**
+  - Tailwind’s purging removes unused styles, keeping CSS bundles small.
 
-These strategies work together to give users a fast, secure experience every time.
+These measures help maintain a smooth user experience and protect user data.
 
 ## 6. Conclusion and Overall Tech Stack Summary
-In building **codeguide-starter**, we chose technologies that:
 
-- Align with modern web standards (Next.js, React, TypeScript).
-- Provide a clear, file-based project structure for rapid onboarding.
-- Offer built-in support for server-side rendering, API routes, and static assets.
-- Emphasize security through password hashing, session management, and safe defaults.
-- Enable easy scaling and future enhancements via modular code and optional integrations.
+By assembling these technologies, `bundahara_ai_fullstack` delivers:
 
-This stack strikes a balance between simplicity for newcomers and flexibility for experienced teams. It accelerates development of a secure authentication flow and a polished dashboard, while leaving room to plug in databases, test suites, and advanced features as the project grows.
+- A **robust frontend** powered by Next.js, React, and Tailwind CSS for rapid UI development.
+- A **secure backend** with Next.js API routes, Better Auth, Drizzle ORM, and PostgreSQL for data and session management.
+- **Infrastructure** that’s easy to run locally (Docker) and scales globally (Vercel).
+- **Pre-built integrations** for authentication, theming, and UI components that accelerate development.
+- **Built-in safeguards** around type safety, environment management, and performance optimizations.
+
+This tech stack aligns with modern web development goals: fast setup, strong type safety, consistent design, scalable deployment, and a great user experience—all without unnecessary complexity.

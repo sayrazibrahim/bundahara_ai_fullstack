@@ -1,117 +1,90 @@
-# Project Requirements Document: codeguide-starter
-
----
+# Project Requirements Document for bundahara_ai_fullstack
 
 ## 1. Project Overview
+bundahara_ai_fullstack is a feature-rich starter template for building modern web applications with minimal setup. It combines Next.js 15 (App Router), TypeScript, a ready-made authentication flow, database integration, theming, and a component library into a single cohesive project. The goal is to let developers spin up a new full-stack app quickly, without wrestling with boilerplate configuration or repetitive setup.
 
-The **codeguide-starter** project is a boilerplate web application that provides a ready-made foundation for any web project requiring secure user authentication and a post-login dashboard. It sets up the common building blocks—sign-up and sign-in pages, API routes to handle registration and login, and a simple dashboard interface driven by static data. By delivering this skeleton, it accelerates development time and ensures best practices are in place from day one.
-
-This starter kit is being built to solve the friction developers face when setting up repeated common tasks: credential handling, session management, page routing, and theming. Key objectives include: 1) delivering a fully working authentication flow (registration & login), 2) providing a gated dashboard area upon successful login, 3) establishing a clear, maintainable project structure using Next.js and TypeScript, and 4) demonstrating a clean theming approach with global and section-specific CSS. Success is measured by having an end-to-end login journey in under 200 lines of code and zero runtime type errors.
-
----
+By providing out-of-the-box user sign-up/sign-in, protected routes, PostgreSQL integration via Drizzle ORM, and a customizable UI built on shadcn/ui (Radix UI), this template solves the common problem of “time wasted wiring everything together.” Key objectives for version 1.0 are:
+- Enable a new developer to clone the repo, run one command, and have a working app with authentication and database connectivity.  
+- Offer a consistent and accessible UI toolkit and theming system that supports dark/light mode.  
+- Ensure strong type safety, clear folder structure, and Docker support so teams can work in uniform environments.  
+Success will be measured by how quickly a developer can onboard and how few modifications are needed to start building real features.
 
 ## 2. In-Scope vs. Out-of-Scope
-
 ### In-Scope (Version 1)
-- User registration (sign-up) form with validation
-- User login (sign-in) form with validation
-- Next.js API routes under `/api/auth/route.ts` handling:
-  - Credential validation
-  - Password hashing (e.g., bcrypt)
-  - Session creation or JWT issuance
-- Protected dashboard pages under `/dashboard`:
-  - `layout.tsx` wrapping dashboard content
-  - `page.tsx` rendering static data from `data.json`
-- Global application layout in `/app/layout.tsx`
-- Basic styling via `globals.css` and `dashboard/theme.css`
-- TypeScript strict mode enabled
+- Secure user sign-up, sign-in, and sign-out flows powered by Better Auth.  
+- Protected dashboard route that only authenticated users can access.  
+- Pre-built, customizable UI components (buttons, forms, inputs, layout elements) via shadcn/ui.  
+- PostgreSQL database integration using Drizzle ORM with type inference from schema.  
+- Dark/light mode theming using next-themes and Tailwind CSS v4.  
+- Docker and Docker Compose configuration for local development (app + Postgres).  
+- Environment variable management with `.env` and `.env.example`.  
+- Basic ESLint and Prettier setup for code consistency.  
+- Deployment readiness for Vercel (serverless functions and static hosting).  
 
-### Out-of-Scope (Later Phases)
-- Integration with a real database (PostgreSQL, MongoDB, etc.)
-- Advanced authentication flows (password reset, email verification, MFA)
-- Role-based access control (RBAC)
-- Multi-tenant or white-label theming
-- Unit, integration, or end-to-end testing suites
-- CI/CD pipeline and production deployment scripts
-
----
+### Out-of-Scope (Deferred to Future Phases)
+- Advanced authentication features (e.g., password reset, email verification, social logins).  
+- A complete CRUD example beyond authentication (e.g., managing custom data items).  
+- End-to-end (E2E) testing setup (Cypress, Playwright).  
+- Comprehensive accessibility (A11y) audit or compliance beyond Radix UI defaults.  
+- Client-side state management beyond React context/hooks (e.g., Zustand, Jotai).  
+- Performance tuning (image optimization, advanced code splitting) beyond Next.js defaults.  
 
 ## 3. User Flow
+When a new user visits the app, they land on the public homepage. The header shows “Sign In” and “Sign Up” links. If they click “Sign Up,” they fill out an email and password form (powered by shadcn/ui components). Upon successful registration, the user is redirected automatically to the protected dashboard. If they already have an account, they click “Sign In,” enter credentials, and are taken to the same dashboard.
 
-A new visitor lands on the root URL and sees a welcome page with options to **Sign Up** or **Sign In**. If they choose Sign Up, they fill in their email, password, and hit “Create Account.” The form submits to `/api/auth/route.ts`, which hashes the password, creates a new user session or token, and redirects them to the dashboard. If any input is invalid, an inline error message explains the issue (e.g., “Password too short”).
-
-Once authenticated, the user is taken to the `/dashboard` route. Here they see a sidebar or header defined by `dashboard/layout.tsx`, and the main panel pulls in static data from `data.json`. They can log out (if that control is present), but otherwise their entire session is managed by server-side cookies or tokens. Returning users go directly to Sign In, submit credentials, and upon success they land back on `/dashboard`. Any unauthorized access to `/dashboard` redirects back to Sign In.
-
----
+In the dashboard, the user sees a sidebar for navigation and a main panel with placeholder content. A theme-toggle button in the header lets them switch between light and dark modes instantly. All dashboard routes check the user’s session; if the session is invalid or expired, the user is redirected back to the sign-in page. The user can click “Sign Out” in the header to end their session and return to the public homepage.
 
 ## 4. Core Features
-
-- **Sign-Up Page (`/app/sign-up/page.tsx`)**: Form fields for email & password, client-side validation, POST to `/api/auth`.
-- **Sign-In Page (`/app/sign-in/page.tsx`)**: Form fields for email & password, client-side validation, POST to `/api/auth`.
-- **Authentication API (`/app/api/auth/route.ts`)**: Handles both registration and login based on HTTP method, integrates password hashing (bcrypt) and session or JWT logic.
-- **Global Layout (`/app/layout.tsx` + `globals.css`)**: Shared header, footer, and CSS resets across all pages.
-- **Dashboard Layout (`/app/dashboard/layout.tsx` + `dashboard/theme.css`)**: Sidebar or top nav for authenticated flows, section-specific styling.
-- **Dashboard Page (`/app/dashboard/page.tsx`)**: Reads `data.json`, renders it as cards or tables.
-- **Static Data Source (`/app/dashboard/data.json`)**: Example dataset to demo dynamic rendering.
-- **TypeScript Configuration**: `tsconfig.json` with strict mode and path aliases (if any).
-
----
+- **Authentication (Better Auth)**: Secure sign-up, sign-in, session management, and protected API routes.  
+- **Protected Routes**: Dashboard and any API endpoints require a valid session token.  
+- **UI Component Library**: Pre-configured, accessible building blocks (buttons, forms, inputs, modals) from shadcn/ui (Radix UI).  
+- **Database Integration**: PostgreSQL connection via Drizzle ORM, with TypeScript-inferred schema and migrations.  
+- **Theming**: Dark/light mode toggle using next-themes and Tailwind CSS utility classes.  
+- **Docker Support**: `Dockerfile` and `docker-compose.yaml` spin up the app and Postgres with a single command.  
+- **TypeScript Everywhere**: End-to-end type safety across frontend, backend, and database layers.  
+- **Developer Tooling**: ESLint, Prettier, and a clear folder structure (`app/`, `components/`, `lib/`, `db/`).  
+- **Deployment Ready**: Configuration optimized for Vercel’s serverless functions and static hosting.  
 
 ## 5. Tech Stack & Tools
-
-- **Framework**: Next.js (App Router) for file-based routing, SSR/SSG, and API routes.
-- **Language**: TypeScript for type safety.
-- **UI Library**: React 18 for component-based UI.
-- **Styling**: Plain CSS via `globals.css` (global reset) and `theme.css` (sectional styling). Can easily migrate to CSS Modules or Tailwind in the future.
-- **Backend**: Node.js runtime provided by Next.js API routes.
-- **Password Hashing**: bcrypt (npm package).
-- **Session/JWT**: NextAuth.js or custom JWT logic (to be decided in implementation).
-- **IDE & Dev Tools**: VS Code with ESLint, Prettier extensions. Optionally, Cursor.ai for AI-assisted coding.
-
----
+- Frontend Framework: **Next.js 15 (App Router)** with React 18.  
+- Language: **TypeScript** for static typing and developer productivity.  
+- Styling: **Tailwind CSS v4** (utility-first) plus global CSS.  
+- UI Library: **shadcn/ui** (built on Radix UI) for accessible, customizable components.  
+- API Layer: **Next.js API Routes** for serverless-style endpoints.  
+- Database: **PostgreSQL** (relational) with **Drizzle ORM** (TypeScript-safe).  
+- Authentication: **Better Auth** integrated into Drizzle ORM and API Routes.  
+- Theming: **next-themes** for runtime theme switching.  
+- Containerization: **Docker** and **Docker Compose**.  
+- Deployment: **Vercel** (leveraging Next.js optimizations).  
+- Tooling: ESLint, Prettier.  
 
 ## 6. Non-Functional Requirements
-
-- **Performance**: Initial page load under 200 ms on a standard broadband connection. API responses under 300 ms.
-- **Security**:
-  - HTTPS only in production.
-  - Proper CORS, CSRF protection for API routes.
-  - Secure password storage (bcrypt with salt).
-  - No credentials or secrets checked into version control.
-- **Scalability**: Structure must support adding database integration, caching layers, and advanced auth flows without rewiring core app.
-- **Usability**: Forms should give real-time feedback on invalid input. Layout must be responsive (mobile > 320 px).
-- **Maintainability**: Code must adhere to TypeScript strict mode. Linting & formatting enforced by ESLint/Prettier.
-
----
+- **Performance**: Page load times under 200ms on average; API response times under 100ms (database read/write).  
+- **Security**: OWASP-informed practices; hashed passwords; secure HTTP-only cookies; environment variables in `.env` files not checked into source.  
+- **Scalability**: Clean separation of server/client code; database connection pooling; ready for horizontal scaling on Vercel.  
+- **Reliability**: 99.9% uptime target; graceful error handling with user-friendly messages; dotenv fallbacks.  
+- **Usability**: WCAG-friendly components from Radix UI; mobile-first responsive design; keyboard and screen-reader support.  
+- **Maintainability**: Strict TypeScript usage; modular code organization; linting and formatting enforced.  
 
 ## 7. Constraints & Assumptions
-
-- **No Database**: Dashboard uses only `data.json`; real database integration is deferred.
-- **Node Version**: Requires Node.js >= 14.
-- **Next.js Version**: Built on Next.js 13+ App Router.
-- **Authentication**: Assumes availability of bcrypt or NextAuth.js at implementation time.
-- **Hosting**: Targets serverless or Node.js-capable hosting (e.g., Vercel, Netlify).
-- **Browser Support**: Modern evergreen browsers; no IE11 support required.
-
----
+- Node.js environment (v18+) and Docker must be available for local development.  
+- PostgreSQL instance (local via Docker or managed) with credentials provided in `.env`.  
+- Vercel account for deployment, with environment variables properly set.  
+- No external AI models are integrated in version 1, but architecture leaves room for future AI features.  
+- Modern browsers only (Chrome, Firefox, Safari, Edge) — IE11 not supported.  
 
 ## 8. Known Issues & Potential Pitfalls
-
-- **Static Data Limitation**: `data.json` is only for demo. A real API or database will be needed to avoid stale data.
-  *Mitigation*: Define a clear interface for data fetching so swapping to a live endpoint is trivial.
-
-- **Global CSS Conflicts**: Using global styles can lead to unintended overrides.
-  *Mitigation*: Plan to migrate to CSS Modules or utility-first CSS in Phase 2.
-
-- **API Route Ambiguity**: Single `/api/auth/route.ts` handling both sign-up and sign-in could get complex.
-  *Mitigation*: Clearly branch on HTTP method (`POST /register` vs. `POST /login`) or split into separate files.
-
-- **Lack of Testing**: No test suite means regressions can slip in.
-  *Mitigation*: Build a minimal Jest + React Testing Library setup in an early iteration.
-
-- **Error Handling Gaps**: Client and server must handle edge cases (network failures, malformed input).
-  *Mitigation*: Define a standard error response schema and show user-friendly messages.
+- **API Rate Limits**: Since no rate limiting is implemented yet, rapid sign-in attempts could overload the API.  
+  *Mitigation*: Add a middleware layer with basic rate-limiting in future releases.  
+- **Error Handling Gaps**: Some API routes return raw errors.  
+  *Mitigation*: Standardize error responses and surface user-friendly messages on the client.  
+- **Docker Volume Performance**: File syncing on some OS (macOS) can be slow.  
+  *Mitigation*: Recommend using cached Docker volumes or WSL2 on Windows.  
+- **CSS Bundle Size**: Tailwind’s default build can produce large CSS files if not purged properly.  
+  *Mitigation*: Ensure `purge` (or `content` paths) in `tailwind.config.ts` covers all source files.  
+- **Accessibility Gaps**: Custom components not yet audited.  
+  *Mitigation*: Plan an A11y audit and use tools like axe-core for automated checks.  
 
 ---
 
-This PRD should serve as the single source of truth for the AI model or any developer generating the next set of technical documents: Tech Stack Doc, Frontend Guidelines, Backend Structure, App Flow, File Structure, and IDE Rules. It contains all functional and non-functional requirements with no ambiguity, enabling seamless downstream development.
+This PRD lays out a clear, unambiguous foundation for building, testing, and extending the bundahara_ai_fullstack starter template. All subsequent technical documents (tech stack details, frontend guidelines, backend architecture, etc.) should refer directly to this source of truth.
